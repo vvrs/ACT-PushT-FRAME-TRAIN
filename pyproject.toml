@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "act-pusht-frame-train"
+version = "0.1.0"
+description = "Training ACT Policy on LeRobot PushT dataset with FRAME metrics"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Vishnu" },
+]
+
+dependencies = [
+    # LeRobot is installed as editable from local directory
+    # Additional training dependencies
+    "wandb>=0.24.0,<0.25.0",
+    "matplotlib>=3.9.0,<4.0.0",
+    "tqdm>=4.66.0,<5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.uv.sources]
+lerobot = { path = "./lerobot", editable = true }
+
+[dependency-groups]
+dev = [
+    "lerobot[pusht]",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP"]
+ignore = ["E501"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["scripts"]
