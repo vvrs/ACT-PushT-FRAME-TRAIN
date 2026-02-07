@@ -29,10 +29,12 @@ dev = [
 
 [tool.uv.sources]
 lerobot = { path = "./lerobot", editable = true }
+robometric-frame = { path = "./robometric-frame", editable = true }
 
 [dependency-groups]
 dev = [
     "lerobot[pusht]",
+    "robometric-frame",
 ]
 
 [tool.ruff]

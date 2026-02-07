@@ -52,6 +52,9 @@ wandb/
 # LeRobot cloned repo (installed as editable, don't need to track)
 lerobot/
 
+# robometric-frame cloned repo (installed as editable, don't need to track)
+robometric-frame/
+
 # OS
 .DS_Store
 Thumbs.db
